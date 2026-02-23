@@ -49,7 +49,6 @@ class LogoutView(APIView):
     def post(self,request):
         request.user.auth_token.delete()
         response={
-            'status':status.HTTP_200_OK,
             'message':'muvaffaqiyatli logout qilindi'
         }
-        return Response(response)
+        return Response(response, status=status.HTTP_200_OK)
