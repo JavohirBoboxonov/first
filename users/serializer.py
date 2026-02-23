@@ -49,25 +49,3 @@ class SignUpSerializer(serializers.ModelSerializer):
             **validated_data
         )
         return user
-
-class SignInSerializer(serializers.Serializer):
-    username = serializers.CharField(write_only = True)
-    password = serializers.CharField(write_only = True, style = {'input_type': 'password'})
-    
-    def validate(self, data):
-        username = data.get('username')
-        password = data.get('password')
-
-        if username and password:
-            user = authenticate(username=username, password=password)
-
-            if not user:
-                raise AuthenticationFailed('Username yoki Parol Xato!')
-            
-            if not user.is_active:
-                raise AuthenticationFailed("Foydalanuvchi akkaunti faol emas")
-        else:
-            raise serializers.ValidationError("Username va Parolni Kiritish Shart")
-
-        data['user'] = user
-        return data
